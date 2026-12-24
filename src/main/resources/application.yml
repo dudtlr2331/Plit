@@ -1,10 +1,8 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/plit #로컬 데이터베이스
-#    url: jdbc:mysql://database-2.c3dpfr0cwcg9.sa-east-1.rds.amazonaws.com:3306/plit
-    username: plit
-    password: 123456   #로컬 데이터베이스 password
-#    password: aws123!!
+    url: ${DB_URL:jdbc:mysql://localhost:3306/plit}
+    username: ${DB_USERNAME:plit}
+    password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   servlet:
@@ -28,24 +26,25 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: doormouse149@gmail.com
-    password: cgallkxwwlljtvsn
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
     properties:
       mail:
         smtp:
           auth: true
           starttls:
             enable: true
+
   security:
     oauth2:
       client:
         registration:
           kakao:
-            client-id: 98c6ee570f82d3e4faafca490db81ca1
-            client-secret: f0JZ1EEs9gxNPYJkNE0DQiOCg3ibH6Nv
+            client-id: ${KAKAO_CLIENT_ID:}
+            client-secret: ${KAKAO_CLIENT_SECRET:}
             client-authentication-method: client_secret_post
             authorization-grant-type: authorization_code
-            redirect-uri: http://localhost:8080/login/oauth2/code/kakao
+            redirect-uri: ${KAKAO_REDIRECT_URI:http://localhost:8080/login/oauth2/code/kakao}
             scope:
               - profile_nickname
               - account_email
@@ -57,7 +56,6 @@ spring:
             user-info-uri: https://kapi.kakao.com/v2/user/me
             user-name-attribute: id
 
-  # ??
 logging:
   level:
     org.hibernate.SQL: debug
@@ -66,7 +64,7 @@ logging:
 
 riot:
   api:
-    key: RGAPI-2614a893-0fa2-48cd-975d-3810b82647c9
+    key: ${RIOT_API_KEY:}
 
 # 파일 업로드 경로 설정
 custom:
